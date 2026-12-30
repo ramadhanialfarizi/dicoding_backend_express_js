@@ -19,11 +19,32 @@ router.all('/about', (_, response) => {
 });
 
 // Path Parameter
-router.get('/hello{/:name}', (request, response) => {
-    const { name = 'stranger' } = request.params;
-    response.send(`Hello, ${name}!`);
+// router.get('/hello{/:name}', (request, response) => {
+//     const { name = 'stranger' } = request.params;
+//     response.send(`Hello, ${name}!`);
+// });
+
+router.get('/hello', (request, response) => {
+    const { lang } = request.query;
+
+    if (lang === 'id') {
+        return response.send('Hai, stranger!');
+    }
+
+    response.send('Hello, stranger!');
 });
 
+// Route 2: Menangani permintaan dengan parameter nama
+router.get('/hello/:name', (request, response) => {
+    const { name } = request.params;
+    const { lang } = request.query;
+
+    if (lang === 'id') {
+        return response.send(`Hai, ${name}!`);
+    }
+
+    response.send(`Hello, ${name}!`);
+});
 
 router.use((_, response) => {
     response.send('Halaman tidak ditemukan');
