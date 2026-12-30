@@ -24,6 +24,8 @@ router.all('/about', (_, response) => {
 //     response.send(`Hello, ${name}!`);
 // });
 
+
+// Route 1: Menangani permintaan tanpa parameter nama
 router.get('/hello', (request, response) => {
     const { lang } = request.query;
 
